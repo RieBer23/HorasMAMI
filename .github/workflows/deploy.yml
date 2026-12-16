@@ -20,15 +20,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - run: npm run build
+
+      - name: Descomprimir proyecto
+        run: unzip -o HorasMAMI-GitHub.zip -d app
+
+      - name: Instalar dependencias
+        working-directory: app
+        run: npm install --no-audit --no-fund
+
+      - name: Compilar aplicacion
+        working-directory: app
+        run: npm run build
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: app/dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
